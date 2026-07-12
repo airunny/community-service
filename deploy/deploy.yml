@@ -1,0 +1,129 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: ${SERVICE_NAME}
+  namespace: ${NAMESPACE}
+  name: ${SERVICE_NAME}
+spec:
+  progressDeadlineSeconds: 600
+  revisionHistoryLimit: 10
+  replicas: ${REPLICAS}
+  selector:
+    matchLabels:
+      app: ${SERVICE_NAME}
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      name: ${SERVICE_NAME}
+      labels:
+        app: ${SERVICE_NAME}
+        aliyun.com/app-language: golang
+        armsPilotAutoEnable: "on"
+        armsPilotCreateAppName: ${SERVICE_NAME}
+    spec:
+      imagePullSecrets:
+        - name: ${REGISTRY_SEC}
+      restartPolicy: Always
+      containers:
+        - name: ${SERVICE_NAME}
+          image: ${IMAGE}
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: ENV
+              value: ${ENV}
+            - name: NAMESPACE
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.namespace
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: SERVICE_NAME
+              value: ${SERVICE_NAME}
+            - name: DEFAULT_LANGUAGE
+              value: ${DEFAULT_LANGUAGE}
+            - name: METRICS_PUSH_ENDPOINT
+              value: ${METRICS_PUSH_ENDPOINT}
+            - name: METRICS_PUSH_USERNAME
+              value: ${METRICS_PUSH_USERNAME}
+            - name: METRICS_PUSH_PASSWORD
+              value: ${METRICS_PUSH_PASSWORD}
+            - name: aliyun_logs_${SERVICE_NAME}-sys-log
+              value: /var/log/app/${SERVICE_NAME}/*.log
+            - name: aliyun_logs_${SERVICE_NAME}-sys-log_format
+              value: json
+          ports:
+            - containerPort: 80
+              name: http
+              protocol: TCP
+            - containerPort: 81
+              name: grpc
+              protocol: TCP
+          livenessProbe:
+            httpGet:
+              port: 80
+              path: /healthz
+            initialDelaySeconds: 10
+            periodSeconds: 3
+          readinessProbe:
+            httpGet:
+              port: 80
+              path: /healthz
+            periodSeconds: 3
+            failureThreshold: 3
+            initialDelaySeconds: 5
+            successThreshold: 1
+            timeoutSeconds: 1
+          resources:
+            requests:
+              cpu: 100m
+              memory: 100Mi
+            limits:
+              cpu: 2000m
+              memory: 2048Mi
+          volumeMounts:
+            - name: log-volume
+              mountPath: /var/log/app
+            - name: tz-config
+              mountPath: /etc/localtime
+            - name: app-config-volume
+              mountPath: /data/conf
+      volumes:
+        - name: log-volume
+          emptyDir: {}
+        - name: tz-config
+          hostPath:
+            path: ${TIME_ZONE}
+        - name: app-config-volume
+          configMap:
+            name: ${SERVICE_NAME}
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ${SERVICE_NAME}
+  namespace: ${NAMESPACE}
+  labels:
+    app: ${SERVICE_NAME}
+  annotations:
+    gateway.ddp.kn/enable: 'true'
+    gateway.ddp.kn/health-path: /healthz
+    gateway.ddp.kn/host: '*'
+    gateway.ddp.kn/path: /api/action
+    gateway.ddp.kn/retry: '3'
+    gateway.ddp.kn/timeout: '30'
+spec:
+  selector:
+    app: ${SERVICE_NAME}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+      protocol: TCP

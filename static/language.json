@@ -1,0 +1,162 @@
+{
+  "100000": {
+    "zh-cn": "优惠券名称长度1~20",
+    "en": "Coupon name must be 1 to 20 characters long."
+  },
+  "100001": {
+    "zh-cn": "请选择优惠券类别",
+    "en": "Please select coupon category."
+  },
+  "100002": {
+    "zh-cn": "优惠券库存不能超过9999999",
+    "en": "Coupon inventory cannot exceed 9,999,999."
+  },
+  "100003": {
+    "zh-cn": "请选择优惠范围",
+    "en": "Please select coupon scope."
+  },
+  "100004": {
+    "zh-cn": "请输入单期优惠期数",
+    "en": "Please enter the single term count."
+  },
+  "100005": {
+    "zh-cn": "优惠券折扣必须介于1和99之间",
+    "en": "Coupon discount must be between 1 and 99"
+  },
+  "100006": {
+    "zh-cn": "请选择业务",
+    "en": "Please select business."
+  },
+  "100007": {
+    "zh-cn": "优惠券描述长度1~128",
+    "en": "Coupon description must be between 1 and 128."
+  },
+  "100008": {
+    "zh-cn": "请设置每日最大发放数",
+    "en": "Please set daily max send count."
+  },
+  "100009": {
+    "zh-cn": "请设置用户最大发放数",
+    "en": "Please set user max send count."
+  },
+  "100010": {
+    "zh-cn": "请选择借款期数要求",
+    "en": "Please select loan term requirement."
+  },
+  "100011": {
+    "zh-cn": "请选择包含的借款期数",
+    "en": "Please select include loan term."
+  },
+  "100012": {
+    "zh-cn": "请选择不包含的借款期数",
+    "en": "Please select exclude loan term."
+  },
+  "100013": {
+    "zh-cn": "请选择激活条件",
+    "en": "Please select activate condition."
+  },
+  "100014": {
+    "zh-cn": "借款金额要求数据不正确",
+    "en": "The loan amount requirement input is invalid."
+  },
+  "100015": {
+    "zh-cn": "请选择使用有效期类型",
+    "en": "Please select the validity period type."
+  },
+  "100016": {
+    "zh-cn": "请输入有效期天数",
+    "en": "Please enter the valid usage period in days."
+  },
+  "100017": {
+    "zh-cn": "请选择优惠券状态",
+    "en": "Coupon status is invalid."
+  },
+  "100018": {
+    "zh-cn": "请输入激活有效期天数",
+    "en": "Please enter the activation validity period in days."
+  },
+  "100019": {
+    "zh-cn": "还款券使用有效期才可选择'借据到期前'选项",
+    "en": "Repayment coupon usage period can only select 'Before the loan contract expires' option."
+  },
+  "100020": {
+    "zh-cn": "优惠券被权益包{0}关联，请先取消关联",
+    "en": "The coupon is associated with the equity package {0}, please cancel the association first."
+  },
+  "100021": {
+    "zh-cn": "借款券只能选择整笔优惠",
+    "en": "Loan coupon can only select whole coupon."
+  },
+  "100022": {
+    "zh-cn": "还款券只能选择单期优惠",
+    "en": "Repayment coupon can only select single coupon."
+  },
+  "100023": {
+    "zh-cn": "激活结束时间不能小于激活开始时间",
+    "en": "Activation end time cannot be less than activation start time."
+  },
+  "100024": {
+    "zh-cn": "发放结束时间不能小于发放开始时间",
+    "en": "Send end time cannot be less than send start time."
+  },
+  "100025": {
+    "zh-cn": "优惠券被资源素材{0}关联，请先取消关联",
+    "en": "The coupon is associated with the resource material {0}, please cancel the association first."
+  },
+  "100026": {
+    "zh-cn": "核销结束时间不能小于核销开始时间",
+    "en": "used end time cannot be less than used start time."
+  },
+  "20000": {
+    "zh-cn": "权益包名称长度1~20",
+    "en": "Package name must be 1 to 20 characters long."
+  },
+  "20001": {
+    "zh-cn": "权益包描述长度1~128",
+    "en": "Package description must be 1 to 20 characters long."
+  },
+  "20002": {
+    "zh-cn": "权益包库存不能超过9999999",
+    "en": "Package inventory cannot exceed 9,999,999."
+  },
+  "20003": {
+    "zh-cn": "请选择权益包状态",
+    "en": "Please select status."
+  },
+  "20004": {
+    "zh-cn": "请设置权益包项",
+    "en": "Please select package items."
+  },
+  "20005": {
+    "zh-cn": "权益包项优惠券设置不正确",
+    "en": "Package coupon item setting is invalid."
+  },
+  "20006": {
+    "zh-cn": "权益包项设置重复",
+    "en": "Package item setting is repeated."
+  },
+  "20007": {
+    "zh-cn": "权益包项设置的优惠券不存在",
+    "en": "Package item setting coupon does not exist."
+  },
+  "20008": {
+    "zh-cn": "权益包选择的优惠券状态未启用",
+    "en": "Package coupon selected status is not enabled."
+  },
+  "20009": {
+    "zh-cn": "请选择权益包发放规则",
+    "en": "Please select package send rule."
+  },
+  "20010": {
+    "zh-cn": "请选择权益包使用规则",
+    "en": "Please select package usage rule."
+  },
+  "30000": {
+    "zh-cn": "选择的优惠券不可用",
+    "en": "The coupon selected is not available."
+  },
+  "30001": {
+    "zh-cn": "优惠券优惠金额发生变动，请刷新页面之后再次下单",
+    "en": "The coupon discount amount has changed, please refresh the page and place the order again."
+  }
+}

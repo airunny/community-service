@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package v1;
+
+import "protoc-gen-openapiv2/options/annotations.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "./v1;v1";
+
+message EmptyRequest {}
+message EmptyReply {}

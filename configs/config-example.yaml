@@ -1,0 +1,76 @@
+server:
+  http:
+    addr: 0.0.0.0:80
+    timeout_seconds: 5
+  grpc:
+    addr: 0.0.0.0:81
+    timeout_seconds: 5
+data:
+  mysql:
+    driver: mysql
+    source: root:yann@tcp(127.0.0.1:3306)/action?parseTime=True&loc=UTC
+  redis:
+    address: 127.0.0.1:6379
+    read_timeout_seconds: 1
+    write_timeout_seconds: 1
+business:
+  rcs_products:
+    MX-IBVBRCS-TEST: "345921"
+  thailand_pwa:
+    url: "http://coconut-micro-svc.bc.svc.cluster.local:8080/coconut/util/generate-short-link"
+    scene: "mkt-pwa-202604"
+  short_link:
+    url: "http://short-link-service"
+    submit_application: "tdshortlink"
+    timeout_seconds: 3
+  used_user_coupon_expo: "0 */20 * * * *"
+  order_event_consumer:
+    brokers:
+      - 127.0.0.1:9092
+    topics:
+      - order-event
+    group_id: rights-order-event
+    version: 3.7.0
+  user_coupon_expired_producer:
+    brokers:
+      - 127.0.0.1:9092
+    topic: coupon-expired-event
+    version: 3.7.0
+  user_coupon_expired_consumer:
+    brokers:
+      - 127.0.0.1:9092
+    topics:
+      - coupon-expired-event
+    group_id: rights-coupon-expired-event
+    version: 3.7.0
+  upstream:
+    biz_domain: "https://biz-gateway-proxy.starklotus.com/mex_repay1"
+    resource_domain: "http://localhost:800"
+    encryptor_domain: "https://biz-gateway-proxy.starklotus.com/mex_repay1"
+    china_domains:
+      strawberry: "http://mapp-cm.bc-domestic"
+      cq_strawberry: "http://mapp-cm.bc-domestic"
+      banana: "http://mapp-xj.bc-domestic"
+      pitaya: "http://mapp-hlg.bc-domestic"
+    ma_domain: "http://ma-user-center.starklotus.com"
+    telemarketing_domain: "http://fox-asset-sync-mx.c99349d1eb3d045a4857270fb79311aa0.cn-shanghai.alicontainer.com"
+  delay_queue:
+    namespace: "cep-rights"
+    token: "01KGKZG6CF9WY7HDYG389GXRFQ"
+    domain: "http://127.0.0.1:7777"
+    retry: 3
+  action_type_producers:
+    RIGHTSPACKS:
+      brokers:
+        - 127.0.0.1:9092
+      topic: ma.rights-packs-action-execute
+      event_name: ma.rights-packs-action-execute
+      version: 3.7.0
+  action_type_consumers:
+    RIGHTSPACKS:
+      brokers:
+        - 127.0.0.1:9092
+      topics:
+        - ma.rights-packs-action-execute
+      group_id: ma-rights-packs-action-execute-action-group
+      version: 3.7.0

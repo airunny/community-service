@@ -1,0 +1,13 @@
+{
+  "10000": {
+    "zh-cn": "invalid args",
+    "en": "invalid args"
+  },
+  "10001": {
+    "zh-cn": "interval server err",
+    "en": "interval server err"
+  },
+  "100003": {
+    "jp": "jp text"
+  }
+}
