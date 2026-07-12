@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package v1;
+
+import "google/api/annotations.proto";
+import "protos/app_models.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "./v1;v1";
+
+service App {
+  rpc Healthy(EmptyRequest) returns (HealthyReply) {
+    option (google.api.http) = {get: "/healthz"};
+    option (openapi.operation) = {summary: "healthy",tags:["healthy"]};
+  }
+  rpc Login(LoginRequest) returns (TokenInfo) {
+    option (google.api.http) = {post: "/api/login" body: "*"};
+    option (openapi.operation) = {summary: "登录",tags:["login"]};
+  }
+  rpc RefreshToken(RefreshTokenRequest) returns (TokenInfo) {
+    option (google.api.http) = {post: "/api/login/refresh" body: "*"};
+    option (openapi.operation) = {summary: "刷新登录态",tags:["login"]};
+  }
+  rpc AttachUserInfo(AttachUserInfoRequest) returns (AttachUserInfoReply) {
+    option (google.api.http) = {post: "/api/login/refresh" body: "*"};
+    option (openapi.operation) = {summary: "用户信息",tags:["user"]};
+  }
+  rpc UserInfo(EmptyRequest) returns (UserInfoReply) {
+    option (google.api.http) = {get: "/api/user"};
+    option (openapi.operation) = {summary: "用户信息",tags:["user"]};
+  }
+}

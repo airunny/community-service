@@ -31,14 +31,7 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-- **Contract-First**: Does this feature add or modify proto contracts? If yes, list impacted
-  files under `api/protos` and regeneration commands.
-- **Channel Isolation**: Does this feature touch channel logic? If yes, document how channel
-  configs, product maps, and mappings remain isolated.
-- **Reliability/Idempotency**: Define retry behavior, partial failure handling, and
-  idempotency expectations for sync/async paths.
-- **Security/PII**: Identify auth boundaries and confirm no sensitive headers/PII are logged.
-- **Observability**: Specify required logs/metrics/traces and failure signals.
+[Gates determined based on constitution file]
 
 ## Project Structure
 

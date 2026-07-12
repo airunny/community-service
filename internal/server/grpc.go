@@ -16,7 +16,7 @@ func NewGRPCServer(c *conf.Server, svc *service.Service) *grpc.Server {
 		server.WithAddress(c.GRPC.Addr),
 		server.WithTimeout(time.Duration(c.GRPC.TimeoutSeconds)*time.Second),
 	)
-	v1.RegisterServiceServer(srv, svc)
-	v1.RegisterManagerServer(srv, svc)
+	v1.RegisterAppServer(srv, svc)
+	v1.RegisterAdminServer(srv, svc)
 	return srv
 }

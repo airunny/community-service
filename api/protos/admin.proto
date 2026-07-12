@@ -1,0 +1,12 @@
+syntax = "proto3";
+
+package v1;
+
+import "google/api/annotations.proto";
+import "protos/admin_models.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "./v1;v1";
+
+service Admin {
+}

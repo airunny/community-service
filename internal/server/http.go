@@ -32,8 +32,8 @@ func NewHTTPServer(c *conf.Server, svc *service.Service) *http.Server {
 			md.AdminAuth("/v1.Manager"),
 		),
 	)
-	v1.RegisterServiceHTTPServer(srv, svc)
-	v1.RegisterManagerHTTPServer(srv, svc)
+	v1.RegisterAppHTTPServer(srv, svc)
+	//v1.RegisterAdminHTTPServer(srv, svc)
 	return srv
 }
 

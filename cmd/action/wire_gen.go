@@ -29,40 +29,14 @@ func wireApp(confServer *conf.Server, data *conf.Data, business *conf.Business, 
 	if err != nil {
 		return nil, nil, err
 	}
-	db, cleanup, err := dao.NewMySQL(data, logger)
+	serviceService, cleanup, err := service.NewService(confServer, business, cmdable)
 	if err != nil {
-		return nil, nil, err
-	}
-	action := dao.NewAction(db)
-	actionRecord := dao.NewActionRecord(db)
-	actionCallback := dao.NewActionCallback(db)
-	templateMapping := dao.NewTemplateMapping(db)
-	reachProductConfig := dao.NewReachProductConfig(db)
-	turboRewardCallback := dao.NewTurboRewardCallback(db)
-	turboActivity := dao.NewTurboActivity(db)
-	turboCampaignPushCallback := dao.NewTurboCampaignPushCallback(db)
-	turboCampaignPushEvent := dao.NewTurboCampaignPushEvent(db)
-	turboProject := dao.NewTurboProject(db)
-	cfgFatigueRule := dao.NewCfgFatigueRule(db)
-	cfgFatigueRuleHistory := dao.NewCfgFatigueRuleHistory(db)
-	cfgFatigueDecisionLog := dao.NewCfgFatigueDecisionLog(db)
-	cfgFatigueResult := dao.NewCfgFatigueResult(db)
-	shortLinkTemplate := dao.NewShortLinkTemplate(db)
-	shortLinkTemplateDailyStat := dao.NewShortLinkTemplateDailyStat(db)
-	shortLinkClickDetail := dao.NewShortLinkClickDetail(db)
-	shortLinkTemplateVersion := dao.NewShortLinkTemplateVersion(db)
-	shortLinkTemplateMapping := dao.NewShortLinkTemplateMapping(db)
-	shortLinkUsageRecord := dao.NewShortLinkUsageRecord(db)
-	serviceService, cleanup2, err := service.NewService(confServer, business, cmdable, action, actionRecord, actionCallback, templateMapping, reachProductConfig, turboRewardCallback, turboActivity, turboCampaignPushCallback, turboCampaignPushEvent, turboProject, cfgFatigueRule, cfgFatigueRuleHistory, cfgFatigueDecisionLog, cfgFatigueResult, shortLinkTemplate, shortLinkTemplateDailyStat, shortLinkClickDetail, shortLinkTemplateVersion, shortLinkTemplateMapping, shortLinkUsageRecord)
-	if err != nil {
-		cleanup()
 		return nil, nil, err
 	}
 	grpcServer := server.NewGRPCServer(confServer, serviceService)
 	httpServer := server.NewHTTPServer(confServer, serviceService)
 	app := newApp(confServer, logger, grpcServer, httpServer)
 	return app, func() {
-		cleanup2()
 		cleanup()
 	}, nil
 }

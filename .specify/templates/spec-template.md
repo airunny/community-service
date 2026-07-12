@@ -74,8 +74,6 @@
 
 - What happens when [boundary condition]?
 - How does system handle [error scenario]?
-- What happens if upstream succeeds but local persistence fails (or vice versa)?
-- How does the feature behave under retries and duplicated async events?
 
 ## Requirements *(mandatory)*
 
@@ -91,10 +89,6 @@
 - **FR-003**: Users MUST be able to [key interaction, e.g., "reset their password"]
 - **FR-004**: System MUST [data requirement, e.g., "persist user preferences"]
 - **FR-005**: System MUST [behavior, e.g., "log all security events"]
-- **FR-006**: For channel-related features, system MUST specify channel isolation behavior
-  (config source, mapping scope, and dispatch path separation).
-- **FR-007**: For API changes, system MUST specify contract compatibility impact
-  (backward compatible or breaking).
 
 *Example of marking unclear requirements:*
 
@@ -105,14 +99,6 @@
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]
 - **[Entity 2]**: [What it represents, relationships to other entities]
-
-## Constitution Alignment *(mandatory)*
-
-- **Contract impact**: [List proto/contracts touched or state "none"]
-- **Channel impact**: [List impacted channels/config keys or state "none"]
-- **Reliability impact**: [Retry/idempotency/failure-mode notes]
-- **Security impact**: [Auth/PII/logging considerations]
-- **Observability impact**: [Logs/metrics/traces to add or update]
 
 ## Success Criteria *(mandatory)*
 

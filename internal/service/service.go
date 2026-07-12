@@ -14,8 +14,8 @@ import (
 var ProviderSet = wire.NewSet(NewService)
 
 type Service struct {
-	v1.UnimplementedServiceServer
-	v1.UnimplementedManagerServer
+	v1.UnimplementedAppServer
+	v1.UnimplementedAdminServer
 	*conf.Business
 	redisClient redis.Cmdable
 	locker      locker.Locker

@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package v1;
+
+import "protoc-gen-openapiv2/options/annotations.proto";
+import "google/protobuf/struct.proto";
+import "google/protobuf/wrappers.proto";
+
+option go_package = "./v1;v1";
+
+// ================= login =================
+message LoginRequest {
+  string code =1[(openapi.field)={title: "微信登录code"}];
+}
+message TokenInfo {
+  string token =1[(openapi.field)={title: "用户token"}];
+  int64 expiredIn =2[(openapi.field)={title: "token过期时间戳"}];
+  string refreshToken =3[(openapi.field)={title: "refresh token"}];
+  int64 refreshTokenExpiredIn =4[(openapi.field)={title: "refresh token过期时间戳"}];
+}
+message RefreshTokenRequest {
+  string refreshToken =1[(openapi.field)={title: "refresh token"}];
+}
+message AttachUserInfoRequest {
+  string rawData = 1[(openapi.field)={title: "raw data"}];
+}
+message AttachUserInfoReply {}
+
+// ================= login =================
+message EmptyRequest {}
+enum HealthyStatus {
+  UNKNOWN = 0;
+  SERVING = 1;
+  NOT_SERVING = 2;
+}
+message HealthyReply {
+  HealthyStatus status = 1;
+}
+
+enum Gender {
+  WOMEN = 0;
+  MAN = 1;
+}
+message UserInfoReply {
+  string nickName = 1[(openapi.field)={title: "昵称"}];
+  string avatar = 2[(openapi.field)={title: "头像"}];
+  Gender gender = 3[(openapi.field)={title: "性别"}];
+}
